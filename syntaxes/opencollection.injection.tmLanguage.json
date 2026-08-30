@@ -1,0 +1,124 @@
+{
+	"$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
+	"name": "OpenCollection embeddings",
+	"scopeName": "source.opencollection.injection",
+	"injectionSelector": "L:source.opencollection -comment -string -meta.embedded, L:source.yaml -comment -string -meta.embedded",
+	"patterns": [
+		{
+			"include": "#json-body"
+		},
+		{
+			"include": "#xml-body"
+		},
+		{
+			"include": "#graphql-body"
+		},
+		{
+			"include": "#graphql-variables"
+		},
+		{
+			"include": "#javascript-code"
+		},
+		{
+			"include": "#markdown-docs"
+		}
+	],
+	"repository": {
+		"json-body": {
+			"name": "meta.opencollection.json-body",
+			"begin": "^([ \\t]*)(type)\\s*(:)\\s*(json)[ \\t]*$(?:\\r?\\n[ \\t]*#.*$|\\r?\\n[ \\t]*)*\\r?\\n([ \\t]*)(data)\\s*(:)\\s*([|>][-+]?)[ \\t]*$",
+			"beginCaptures": {
+				"2": { "name": "entity.name.tag.yaml" },
+				"3": { "name": "punctuation.separator.key-value.yaml" },
+				"4": { "name": "string.unquoted.yaml" },
+				"6": { "name": "entity.name.tag.yaml" },
+				"7": { "name": "punctuation.separator.key-value.yaml" },
+				"8": { "name": "keyword.control.flow.block-scalar.yaml" }
+			},
+			"while": "^(\\5[ \\t]|\\s*$)",
+			"contentName": "meta.embedded.block.json",
+			"patterns": [
+				{ "include": "source.json" }
+			]
+		},
+		"xml-body": {
+			"name": "meta.opencollection.xml-body",
+			"begin": "^([ \\t]*)(type)\\s*(:)\\s*(xml)[ \\t]*$(?:\\r?\\n[ \\t]*#.*$|\\r?\\n[ \\t]*)*\\r?\\n([ \\t]*)(data)\\s*(:)\\s*([|>][-+]?)[ \\t]*$",
+			"beginCaptures": {
+				"2": { "name": "entity.name.tag.yaml" },
+				"3": { "name": "punctuation.separator.key-value.yaml" },
+				"4": { "name": "string.unquoted.yaml" },
+				"6": { "name": "entity.name.tag.yaml" },
+				"7": { "name": "punctuation.separator.key-value.yaml" },
+				"8": { "name": "keyword.control.flow.block-scalar.yaml" }
+			},
+			"while": "^(\\5[ \\t]|\\s*$)",
+			"contentName": "meta.embedded.block.xml",
+			"patterns": [
+				{ "include": "text.xml" }
+			]
+		},
+		"graphql-body": {
+			"name": "meta.opencollection.graphql-body",
+			"begin": "^([ \\t]*)(type)\\s*(:)\\s*(graphql)[ \\t]*$(?:\\r?\\n[ \\t]*#.*$|\\r?\\n[ \\t]*)*\\r?\\n([ \\t]*)(data|query)\\s*(:)\\s*([|>][-+]?)[ \\t]*$",
+			"beginCaptures": {
+				"2": { "name": "entity.name.tag.yaml" },
+				"3": { "name": "punctuation.separator.key-value.yaml" },
+				"4": { "name": "string.unquoted.yaml" },
+				"6": { "name": "entity.name.tag.yaml" },
+				"7": { "name": "punctuation.separator.key-value.yaml" },
+				"8": { "name": "keyword.control.flow.block-scalar.yaml" }
+			},
+			"while": "^(\\5[ \\t]|\\s*$)",
+			"contentName": "meta.embedded.block.graphql",
+			"patterns": [
+				{ "include": "source.graphql" }
+			]
+		},
+		"graphql-variables": {
+			"name": "meta.opencollection.graphql-variables",
+			"begin": "^([ \\t]*)(variables)\\s*(:)\\s*([|>][-+]?)[ \\t]*$",
+			"beginCaptures": {
+				"2": { "name": "entity.name.tag.yaml" },
+				"3": { "name": "punctuation.separator.key-value.yaml" },
+				"4": { "name": "keyword.control.flow.block-scalar.yaml" }
+			},
+			"while": "^(\\1[ \\t]|\\s*$)",
+			"contentName": "meta.embedded.block.json",
+			"patterns": [
+				{ "include": "source.json" }
+			]
+		},
+		"javascript-code": {
+			"name": "meta.opencollection.javascript-code",
+			"begin": "^([ \\t]*)(type)\\s*(:)\\s*(before-request|after-response|tests)[ \\t]*$(?:\\r?\\n[ \\t]*#.*$|\\r?\\n[ \\t]*)*\\r?\\n([ \\t]*)(code)\\s*(:)\\s*([|>][-+]?)[ \\t]*$",
+			"beginCaptures": {
+				"2": { "name": "entity.name.tag.yaml" },
+				"3": { "name": "punctuation.separator.key-value.yaml" },
+				"4": { "name": "string.unquoted.yaml" },
+				"6": { "name": "entity.name.tag.yaml" },
+				"7": { "name": "punctuation.separator.key-value.yaml" },
+				"8": { "name": "keyword.control.flow.block-scalar.yaml" }
+			},
+			"while": "^(\\5[ \\t]|\\s*$)",
+			"contentName": "meta.embedded.block.js",
+			"patterns": [
+				{ "include": "source.js" }
+			]
+		},
+		"markdown-docs": {
+			"name": "meta.opencollection.markdown-docs",
+			"begin": "^([ \\t]*)(docs)\\s*(:)\\s*([|>][-+]?)[ \\t]*$",
+			"beginCaptures": {
+				"2": { "name": "entity.name.tag.yaml" },
+				"3": { "name": "punctuation.separator.key-value.yaml" },
+				"4": { "name": "keyword.control.flow.block-scalar.yaml" }
+			},
+			"while": "^(\\1[ \\t]|\\s*$)",
+			"contentName": "meta.embedded.block.markdown",
+			"patterns": [
+				{ "include": "text.html.markdown" }
+			]
+		}
+	}
+}

@@ -373,6 +373,22 @@
           "dark": "./media/bruno-icon.png"
         },
         "configuration": "./language-configuration.json"
+      },
+      {
+        "id": "opencollection",
+        "aliases": [
+          "OpenCollection",
+          "Bruno YAML"
+        ],
+        "filenames": [
+          "opencollection.yml",
+          "opencollection.yaml"
+        ],
+        "icon": {
+          "light": "./media/bruno-icon.png",
+          "dark": "./media/bruno-icon.png"
+        },
+        "configuration": "./language-configuration-opencollection.json"
       }
     ],
     "grammars": [
@@ -380,8 +396,45 @@
         "language": "bru",
         "scopeName": "source.bru",
         "path": "./syntaxes/bruno.tmLanguage.json"
+      },
+      {
+        "language": "opencollection",
+        "scopeName": "source.opencollection",
+        "path": "./syntaxes/opencollection.tmLanguage.json",
+        "embeddedLanguages": {
+          "meta.embedded.block.json": "json",
+          "meta.embedded.block.xml": "xml",
+          "meta.embedded.block.graphql": "graphql",
+          "meta.embedded.block.js": "javascript",
+          "meta.embedded.block.markdown": "markdown"
+        }
+      },
+      {
+        "scopeName": "source.opencollection.injection",
+        "path": "./syntaxes/opencollection.injection.tmLanguage.json",
+        "injectTo": [
+          "source.opencollection",
+          "source.yaml"
+        ],
+        "embeddedLanguages": {
+          "meta.embedded.block.json": "json",
+          "meta.embedded.block.xml": "xml",
+          "meta.embedded.block.graphql": "graphql",
+          "meta.embedded.block.js": "javascript",
+          "meta.embedded.block.markdown": "markdown"
+        }
       }
     ],
+    "configuration": {
+      "title": "Bruno",
+      "properties": {
+        "bruno.opencollection.autoDetectLanguage": {
+          "type": "boolean",
+          "default": true,
+          "description": "Automatically use the OpenCollection language mode for YAML files inside OpenCollection collections. This enables JSON, GraphQL, JavaScript, XML, and Markdown highlighting in request bodies, scripts, and docs. You can also choose OpenCollection from the language mode picker, or set files.associations."
+        }
+      }
+    },
     "keybindings": [
       {
         "command": "bruno.saveFromEditor",

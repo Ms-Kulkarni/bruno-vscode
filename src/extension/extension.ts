@@ -37,6 +37,7 @@ import { WorkspaceCollectionsProvider } from './views/WorkspaceCollectionsProvid
 import { LogsViewProvider } from './views/LogsViewProvider';
 import logsStore from './store/logs';
 import { registerTreeCommands, registerMainCommands } from './commands';
+import { registerOpenCollectionLanguage } from './languages/opencollection';
 import { registerDirtyStateHandlers, registerSaveHandler } from './editors/dirty-state-manager';
 import { createOAuth2UriHandler } from './ipc/network/authorize-user-in-system-browser';
 import { openTransientRequestPanel } from './panels/transient-request-panel';
@@ -169,6 +170,7 @@ export function activate(context: vscode.ExtensionContext): void {
 
   registerTreeCommands(context, workspaceCollectionsProvider);
   registerMainCommands(context, sidebarProvider);
+  registerOpenCollectionLanguage(context);
 
   context.subscriptions.push(
     vscode.commands.registerCommand('bruno.openTransientRequest',
